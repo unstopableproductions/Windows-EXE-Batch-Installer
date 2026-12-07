@@ -1,0 +1,94 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="USB Software Installer" Width="830" Height="690" MinWidth="730" MinHeight="600"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
+        Foreground="#172438" Background="#F2F5FA" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Padding" Value="13,4"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Background="#152944" Padding="28,21">
+            <DockPanel LastChildFill="True">
+                <Border DockPanel.Dock="Right" Background="#274366" CornerRadius="4" Padding="10,5" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <TextBlock Text="Administrator mode" Foreground="White" FontWeight="SemiBold" FontSize="12"/>
+                </Border>
+                <StackPanel>
+                    <TextBlock Text="USB Software Installer" FontSize="27" FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock Text="Install and check software from this USB folder." Margin="0,4,0,0" Foreground="#D6E4F5"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Row="1" Margin="24,18,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Background="White" BorderBrush="#D5DEEB" BorderThickness="1" CornerRadius="7" Padding="16,11,16,13">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="4*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,13,0">
+                        <Label Content="_Task" Target="{Binding ElementName=ActionPicker}" FontWeight="SemiBold" Padding="0,0,0,4"/>
+                        <ComboBox x:Name="ActionPicker" AutomationProperties.Name="Task"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <Label Content="_Package" Target="{Binding ElementName=PackagePicker}" FontWeight="SemiBold" Padding="0,0,0,4"/>
+                        <ComboBox x:Name="PackagePicker" AutomationProperties.Name="Package"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ActionHint" Grid.Row="1" Grid.ColumnSpan="2" TextWrapping="Wrap"
+                               Foreground="#40526C" Margin="0,9,0,4"/>
+                    <CheckBox x:Name="ForceCheck" Grid.Row="2" Grid.ColumnSpan="2" Content="Reinstall even if already detected"
+                              Visibility="Collapsed" Margin="0,7,0,0"/>
+                </Grid>
+            </Border>
+            <DockPanel Grid.Row="1" Margin="0,10,0,12" LastChildFill="True">
+                <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="_Refresh" MinWidth="78" Margin="8,0,0,0"/>
+                <Button x:Name="FolderButton" DockPanel.Dock="Right" Content="Installer _folder" Margin="8,0,0,0"/>
+                <Button x:Name="AddButton" DockPanel.Dock="Right" Content="_Add package..." MinWidth="112"/>
+                <TextBlock x:Name="CatalogHint" VerticalAlignment="Center" Foreground="#40526C" TextWrapping="Wrap" Margin="0,0,8,0"/>
+            </DockPanel>
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Run details" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="1" x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="13"
+                         Background="White" BorderBrush="#CDD8E7" Padding="10" VerticalScrollBarVisibility="Auto"
+                         AutomationProperties.Name="Run details" AutomationProperties.HelpText="Shows the selected run's latest log entries."/>
+            </Grid>
+            <DockPanel Grid.Row="3" LastChildFill="True" Margin="0,12,0,0">
+                <Button x:Name="RunButton" DockPanel.Dock="Right" Content="_Check installer files" FontWeight="SemiBold"
+                        Background="#DCEBFE" MinWidth="158" Margin="8,0,0,0"/>
+                <Button x:Name="LogsButton" DockPanel.Dock="Right" Content="Open _logs" MinWidth="102" Margin="8,0,0,0"/>
+                <Button x:Name="CopyButton" DockPanel.Dock="Right" Content="_Copy details" MinWidth="108" Margin="8,0,0,0"
+                        ToolTip="Copy the current status and run details."/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusText" Text="Ready" FontWeight="SemiBold" TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <ProgressBar x:Name="Progress" Height="4" Margin="0,6,0,0" IsIndeterminate="True" Visibility="Collapsed"/>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>

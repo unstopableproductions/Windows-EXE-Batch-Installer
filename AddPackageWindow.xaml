@@ -1,0 +1,71 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add a package" Width="680" Height="700" MinWidth="570" MinHeight="440"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="14"
+        Foreground="#172438" Background="#F2F5FA" ShowInTaskbar="False" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="11,4"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="7,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Padding" Value="0,0,0,4"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="21" LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock Text="Add a package" FontSize="23" FontWeight="SemiBold"/>
+            <TextBlock Text="Save the installer settings and choose how to tell that it installed." TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" LastChildFill="True">
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="_Save package" IsDefault="True" MinWidth="116"/>
+            <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True" MinWidth="79" Margin="0,0,8,0"/>
+            <TextBlock Text="Saving settings does not run the installer." VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0"/>
+        </DockPanel>
+        <Border Background="White" BorderBrush="#D5DEEB" BorderThickness="1" CornerRadius="7">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="15">
+                    <Label Content="Installer file"/>
+                    <DockPanel LastChildFill="True">
+                        <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="_Browse..." Margin="8,0,0,0"/>
+                        <TextBox x:Name="InstallerPath" IsReadOnly="True" AutomationProperties.Name="Selected installer path"/>
+                    </DockPanel>
+                    <TextBlock x:Name="FileHint" Text="Choose an EXE or MSI inside the Installers folder." Foreground="#40526C" Margin="0,4,0,11" TextWrapping="Wrap"/>
+                    <Label Content="Package _ID" Target="{Binding ElementName=PackageIdBox}"/>
+                    <TextBox x:Name="PackageIdBox" MaxLength="64"/>
+                    <DockPanel Margin="0,12,0,4" LastChildFill="True">
+                        <Button x:Name="InnoButton" DockPanel.Dock="Right" Content="Use Inno Setup example" IsEnabled="False"/>
+                        <Label x:Name="ArgumentsLabel" Content="Installer _options" Target="{Binding ElementName=ArgumentsBox}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <TextBox x:Name="ArgumentsBox" MaxLength="6000"/>
+                    <TextBlock x:Name="ArgumentsHint" Text="Select a file first. Only use options documented for your installer."
+                               Foreground="#40526C" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <StackPanel x:Name="ExeRestartRow" Margin="0,10,0,0" Visibility="Collapsed">
+                        <Label Content="EXE restart-required exit code (optional)" Target="{Binding ElementName=RestartCodeBox}"/>
+                        <TextBox x:Name="RestartCodeBox" MaxLength="11" HorizontalAlignment="Left" Width="140"
+                                 ToolTip="Only set this if the vendor documents a specific code. Leave blank if unknown."/>
+                    </StackPanel>
+                    <Label Content="_Verification method" Target="{Binding ElementName=CheckPicker}" Margin="0,12,0,0"/>
+                    <ComboBox x:Name="CheckPicker" AutomationProperties.Name="Verification method"/>
+                    <Label x:Name="TargetLabel" Content="Verification _target" Target="{Binding ElementName=TargetBox}" Margin="0,8,0,0"/>
+                    <TextBox x:Name="TargetBox" MaxLength="1000"/>
+                    <TextBlock x:Name="TargetHint" Foreground="#40526C" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <StackPanel x:Name="VersionRow" Margin="0,10,0,0">
+                        <Label Content="Minimum _version (optional)" Target="{Binding ElementName=VersionBox}"/>
+                        <TextBox x:Name="VersionBox" MaxLength="32" HorizontalAlignment="Left" Width="140" ToolTip="Use a numeric version such as 1.2.0."/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+</Window>
